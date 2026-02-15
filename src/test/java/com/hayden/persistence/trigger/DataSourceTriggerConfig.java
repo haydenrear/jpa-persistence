@@ -13,6 +13,7 @@ import org.springframework.boot.jdbc.DataSourceBuilder;
 import org.springframework.context.annotation.*;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
+import org.springframework.jdbc.datasource.TransactionAwareDataSourceProxy;
 import org.springframework.jdbc.datasource.lookup.AbstractRoutingDataSource;
 import org.springframework.transaction.PlatformTransactionManager;
 
@@ -27,7 +28,7 @@ import java.util.stream.Collectors;
 
 @Configuration
 @Profile("testjpa")
-@Import({DbDataSourceTrigger.class, WithDbAspect.class, DisableOtelConfiguration.class})
+@Import({DbDataSourceTrigger.class, WithDbAspect.class, DisableOtelConfiguration.class, RouteTransactionalAspect.class})
 @EnableJpaRepositories(basePackages = "com.hayden.persistence.trigger")
 public class DataSourceTriggerConfig {
 
@@ -45,13 +46,15 @@ public class DataSourceTriggerConfig {
     @Bean
     @ConfigurationProperties("spring.datasource.cdc-server")
     public DataSource cdcServerDataSource() {
-        return DataSourceBuilder.create().build();
+        return DataSourceBuilder.create()
+                .build();
     }
 
     @Bean
     @ConfigurationProperties("spring.datasource.another")
     public DataSource another() {
-        return DataSourceBuilder.create().build();
+        return DataSourceBuilder.create()
+                .build();
     }
 
 //    @Bean(name = {"txManager", "transactionManager"})
@@ -84,7 +87,8 @@ public class DataSourceTriggerConfig {
         // Initialize schemas
         initializeSchemas(resolvedDataSources);
 
-        return routingDataSource;
+        TransactionAwareDataSourceProxy tads = new TransactionAwareDataSourceProxy(routingDataSource);
+        return tads;
     }
 
     @SneakyThrows

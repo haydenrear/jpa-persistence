@@ -27,6 +27,7 @@ spring:
       password: postgres
       jdbc-url: jdbc:postgresql://localhost:5499/postgres?tcpKeepAlive=true&connectTimeout=10&socketTimeout=0
       url: jdbc:postgresql://localhost:5499/postgres?tcpKeepAlive=true&connectTimeout=10&socketTimeout=0
+    maximum-pool-size: 10
   jpa:
     hibernate:
       ddl-auto: create-drop

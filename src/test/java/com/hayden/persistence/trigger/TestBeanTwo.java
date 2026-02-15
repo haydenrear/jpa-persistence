@@ -20,7 +20,7 @@ public class TestBeanTwo {
     private TestEntityTwoRepository testEntityTwoRepository;
 
     @WithDb("cdc-server")
-//    @Transactional
+    @RouteTransactional
     public void test() {
         var curr = trigger.currentKey();
 

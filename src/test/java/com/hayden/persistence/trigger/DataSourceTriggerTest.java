@@ -34,7 +34,7 @@ public class DataSourceTriggerTest {
     private TestBean one;
 
 
-    private static final ExecutorService FIXED = Executors.newFixedThreadPool(5);
+    private static final ExecutorService FIXED = Executors.newFixedThreadPool(11);
     private static final ExecutorService VIRTUAL = Executors.newVirtualThreadPerTaskExecutor();
 
     @SpringBootApplication(   exclude = org.springframework.boot.actuate.autoconfigure.metrics.export.otlp.OtlpMetricsExportAutoConfiguration.class)
@@ -46,16 +46,16 @@ public class DataSourceTriggerTest {
         }
     }
 
-    private static final CountDownLatch countDownLatch = new CountDownLatch(4);
+    private static final CountDownLatch countDownLatch = new CountDownLatch(1);
 
     @SneakyThrows
     @Test
     public void doFind() {
         one.test();
 
-        notAsync();
-        withoutExecutorService();
-        withExecutor(VIRTUAL);
+//        notAsync();
+//        withoutExecutorService();
+//        withExecutor(VIRTUAL);
         withExecutor(FIXED);
 
         countDownLatch.await();

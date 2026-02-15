@@ -51,7 +51,7 @@ public class TestBean {
     }
 
     @WithDb("cdc-subscriber")
-//    @Transactional
+    @RouteTransactional
     public void test() {
         var curr = trigger.currentKey();
 
