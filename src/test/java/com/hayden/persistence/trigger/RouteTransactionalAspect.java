@@ -7,7 +7,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.datasource.ConnectionHolder;
 import org.springframework.stereotype.Component;
@@ -29,10 +28,6 @@ public class RouteTransactionalAspect {
 
     private final DbDataSourceTrigger t;
 
-    /**
-     * Must be the *target* AbstractRoutingDataSource (NOT TransactionAwareDataSourceProxy)
-     * because the proxy consults TSM resources keyed by the target DS.
-     */
     private final DataSource routingTarget;
 
     @Value("${spring.datasource.maximum-pool-size:10}")
